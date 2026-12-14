@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>손정효 — 프론트엔드 포트폴리오 PDF</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#2A2A2A;color:#EDE9E1;font-family:"Noto Sans KR",sans-serif}
+.bar{position:sticky;top:0;z-index:5;background:rgba(24,24,24,.92);backdrop-filter:blur(8px);border-bottom:1px solid #3A3936}
+.bar .in{max-width:1240px;margin:0 auto;padding:12px 24px;display:flex;justify-content:space-between;align-items:center;gap:12px;font-family:"JetBrains Mono",monospace;font-size:13px}
+.bar a{color:#EDE9E1;text-decoration:none;border:1.5px solid #EDE9E1;border-radius:999px;padding:6px 14px;font-weight:700;white-space:nowrap}
+.bar a.dl{background:#EDE9E1;color:#161616}
+.bar span{color:#A39E94;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+main{max-width:1240px;margin:0 auto;padding:28px 24px 60px;display:flex;flex-direction:column;gap:26px}
+figure img{width:100%;height:auto;display:block;border-radius:6px;box-shadow:0 10px 30px -12px rgba(0,0,0,.6);background:#fff}
+figcaption{font-family:"JetBrains Mono",monospace;font-size:12px;color:#8E8A82;text-align:center;margin-top:8px}
+@media(max-width:700px){main{padding:16px 10px 40px;gap:16px}.bar span{display:none}}
+</style></head><body>
+<div class="bar"><div class="in"><a href="index.html#contact">← 포트폴리오 사이트로</a><span>손정효_포트폴리오PDF.pdf · 10쪽</span><a class="dl" href="files/SonJunghyo_FE_Portfolio.pdf" download="손정효_포트폴리오PDF.pdf" data-dl="손정효_포트폴리오PDF.pdf">PDF 받기</a></div></div>
+<main>
+  <figure id="p1"><img src="img/pf/p01.webp" width="2339" height="1653" alt="포트폴리오 1쪽" loading="eager"><figcaption>01 / 10</figcaption></figure>
+  <figure id="p2"><img src="img/pf/p02.webp" width="2339" height="1653" alt="포트폴리오 2쪽" loading="eager"><figcaption>02 / 10</figcaption></figure>
+  <figure id="p3"><img src="img/pf/p03.webp" width="2339" height="1653" alt="포트폴리오 3쪽" loading="lazy"><figcaption>03 / 10</figcaption></figure>
+  <figure id="p4"><img src="img/pf/p04.webp" width="2339" height="1653" alt="포트폴리오 4쪽" loading="lazy"><figcaption>04 / 10</figcaption></figure>
+  <figure id="p5"><img src="img/pf/p05.webp" width="2339" height="1653" alt="포트폴리오 5쪽" loading="lazy"><figcaption>05 / 10</figcaption></figure>
+  <figure id="p6"><img src="img/pf/p06.webp" width="2339" height="1653" alt="포트폴리오 6쪽" loading="lazy"><figcaption>06 / 10</figcaption></figure>
+  <figure id="p7"><img src="img/pf/p07.webp" width="2339" height="1653" alt="포트폴리오 7쪽" loading="lazy"><figcaption>07 / 10</figcaption></figure>
+  <figure id="p8"><img src="img/pf/p08.webp" width="2339" height="1653" alt="포트폴리오 8쪽" loading="lazy"><figcaption>08 / 10</figcaption></figure>
+  <figure id="p9"><img src="img/pf/p09.webp" width="2339" height="1653" alt="포트폴리오 9쪽" loading="lazy"><figcaption>09 / 10</figcaption></figure>
+  <figure id="p10"><img src="img/pf/p10.webp" width="2339" height="1653" alt="포트폴리오 10쪽" loading="lazy"><figcaption>10 / 10</figcaption></figure>
+</main>
+<script>
+/* file downloads: plain link when self-hosted, Claude downloads inside the artifact viewer */
+(function(){
+  let dl=null;
+  try{ if(window.claude&&claude.use){ claude.use("downloads").then(n=>{dl=n}).catch(()=>{}); } }catch(e){}
+  document.addEventListener("click",async e=>{
+    const a=e.target.closest("a[data-dl]"); if(!a||!dl) return;
+    e.preventDefault();
+    try{
+      const r=await fetch(a.getAttribute("href")); const b=await r.blob();
+      await dl.save({filename:a.getAttribute("data-dl"),data:b});
+    }catch(err){ if(err&&err.code&&err.code!=="declined") window.open(a.href,"_self"); }
+  });
+})();
+</script>
+</body></html>
